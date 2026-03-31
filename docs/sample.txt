@@ -1,0 +1,23 @@
+# Giới thiệu về Retrieval-Augmented Generation (RAG)
+
+Retrieval-Augmented Generation (RAG) là một kỹ thuật trong trí tuệ nhân tạo, kết hợp khả năng sinh ngôn ngữ mạnh mẽ của các mô hình ngôn ngữ lớn (LLM) với một kho dữ liệu kiến thức bổ sung ở bên ngoài (như database hoặc tài liệu nội bộ). Rời khỏi phòng thí nghiệm, LLM thường gặp vấn đề "hallucination" (bịa ra câu trả lời sai) hoặc không biết được những thông tin mới cập nhật. RAG giải quyết vấn đề này.
+
+## Cách hoạt động của RAG
+
+Quy trình RAG bao gồm 2 bước chính:
+1. **Retrieval (Truy xuất):** Khi người dùng đặt câu hỏi, hệ thống sẽ tìm kiếm trong cơ sở dữ liệu (ví dụ: các file PDF, tài liệu công ty) để lấy ra những đoạn văn bản liên quan nhất đến câu hỏi.
+2. **Generation (Sinh văn bản):** Những đoạn văn bản tìm được (gọi là context) cùng với câu hỏi của người dùng sẽ được đưa vào LLM. LLM sẽ đọc phần context đó và sinh ra câu trả lời chính xác dựa trên thông tin vừa đọc.
+
+## Lợi ích của RAG
+
+- **Độ tin cậy cao:** Câu trả lời dựa trên những nguồn thông tin có thật trong database của bạn, giảm thiểu việc model "chém gió".
+- **Thông tin luôn cập nhật:** Bạn chỉ cần cập nhật database, không cần phải train (huấn luyện) lại toàn bộ mô hình LLM khổng lồ.
+- **Bảo mật:** Dữ liệu nội bộ của công ty vẫn được bảo vệ an toàn trong database riêng (ví dụ: dùng ChromaDB lưu trữ local).
+
+## Các thành phần kỹ thuật
+- **Chunking:** Cắt tài liệu lớn thành những đoạn nhỏ (chunks) để dễ tìm kiếm.
+- **Embedding Model:** Chuyển đổi chữ viết thành các con số (vectors) để máy tính có thể so sánh độ tương đồng nghĩa giữa câu hỏi và tài liệu.
+- **Vector Database:** Lưu trữ các vectors (ví dụ ChromaDB, Pinecone).
+- **LLM:** Mô hình sinh ngôn ngữ, ví dụ Gemini, Llama, GPT.
+
+
